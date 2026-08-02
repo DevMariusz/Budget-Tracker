@@ -63,6 +63,14 @@ class BudgetTracker:
             totals[category] = totals.get(category,0)+expense["amount"]
         return totals
 
+    def get_categories(self):
+        '''get list of saved categories'''
+        categories = []
+        for expense in self.expenses:
+            if expense['category'] not in categories:
+                categories.append(expense['category'])
+        return categories
+
     def total_spent(self):
         '''returns the sum of all expenses'''
         return sum(e["amount"] for e in self.expenses)

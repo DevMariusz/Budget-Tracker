@@ -6,10 +6,11 @@ def print_menu():
     print("2. View recent expenses")
     print("3. Summarize by category")
     print("4. Show total spent")
-    print("5. Quit")
+    print("5. View recent expenses by category")
+    print("6. Quit")
 
 def get_choice():
-    return input("\nChoose an option (1-5): ").strip()
+    return input("\nChoose an option (1-6): ").strip()
 
 def add_expense_flow(tracker):
     try:
@@ -25,7 +26,7 @@ def add_expense_flow(tracker):
     expense = tracker.add_expense(amount,category,description)
     print(f"Added: ${expense['amount']:.2f} in {expense['category']}")
 
-def show_recent(tracker):
+def show_recent(tracker, category=""):
     recent = tracker.recent(10)
     if not recent:
         print("No expenses recorded yet.")
@@ -33,7 +34,8 @@ def show_recent(tracker):
     print(f"\nLast {len(recent)} expenses: ")
     for e in recent:
         description = f"---{e['description']}" if e['description'] else ""
-        print(f" {e['date']} ${e['amount']:>8,.2f} [{e['category']}] {description}")
+        if category=="" or e['category'] == category:
+            print(f" {e['date']} ${e['amount']:>8,.2f} [{e['category']}] {description}")
 
 def show_summary(tracker):
     totals = tracker.summarize_by_category()
@@ -49,9 +51,15 @@ def show_total(tracker):
     total = tracker.total_spent()
     print(f"\nTotal spent: ${total:,.2f} across {tracker.count} expenses.")
 
+def get_categories(tracker):
+    categories = tracker.get_categories()
+    print("Available categories: ")
+    for category in categories:
+        print(category)
 
 def main():
     tracker = BudgetTracker()
+    print("\n")
     print(tracker)
 
     while True:
@@ -66,6 +74,10 @@ def main():
         elif choice == "4":
             show_total(tracker)
         elif choice == "5":
+            get_categories(tracker)
+            category = input("\nCategory to search: ").strip()
+            show_recent(tracker, category)
+        elif choice == "6":
             print("Goodbye.")
             break
         else:
